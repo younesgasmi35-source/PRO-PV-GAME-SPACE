@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>7agra</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0a0f0c;color:#e7efe9;font-family:system-ui,-apple-system,sans-serif;display:flex;justify-content:center;padding:14px 12px}
+.app{width:100%;max-width:400px}
+.h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.h h1{font-size:17px;margin:0}.h p{font-size:11px;color:#93a49a;margin:2px 0 0}
+.chip{font-size:10.5px;padding:5px 9px;border-radius:99px;border:1px solid #ef444466;background:#ef44441a}
+.srv{display:flex;gap:9px;align-items:center;border:1px solid #22c55e59;background:#22c55e12;border-radius:13px;padding:10px;margin-bottom:10px}
+.srv b{font-size:12.5px;display:block}.srv small{font-size:10.5px;color:#93a49a}
+.ping{margin-right:auto;font-size:11px;color:#22c55e;border:1px solid #22c55e4d;padding:3px 7px;border-radius:6px}
+.stage{position:relative;height:380px;border-radius:16px;overflow:hidden;background:#080b0a;border:1px solid #1d2a24;touch-action:none;cursor:crosshair}
+canvas{width:100%;height:100%;display:block}
+.hud{position:absolute;inset:10px 10px auto;display:flex;justify-content:space-between;font-size:10.5px;pointer-events:none}
+.hud span{background:#080c0abf;border:1px solid #223028;padding:4px 8px;border-radius:7px;color:#d7e3da}
+.hud b{color:#a3e635}
+.card{border:1px solid #1e2a24;background:#111815;border-radius:14px;padding:11px;margin-top:10px}
+.row{display:flex;justify-content:space-between;align-items:center;border:1px solid #1e2a24;background:#0d1411;border-radius:11px;padding:10px 12px;margin-bottom:8px;font-size:13px}
+.row small{display:block;font-size:10.5px;color:#93a49a}
+input[type=checkbox]{width:38px;height:22px;accent-color:#84cc16}
+.sl{padding:10px 12px;border:1px solid #1e2a24;background:#0d1411;border-radius:11px;margin-bottom:8px;font-size:12.5px}
+.sl div{display:flex;justify-content:space-between;margin-bottom:6px}
+input[type=range]{width:100%;accent-color:#84cc16}
+.ps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+button{font:inherit;font-size:12.5px;padding:10px;border-radius:10px;border:1px solid #1e2a24;background:#1a2420;color:#e7efe9}
+button.s{background:#a3e635;color:#0a0f0c;border:0;font-weight:500}
+h3{font-size:13px;margin:16px 0 7px}
+.m{font-size:11.5px;color:#93a49a;line-height:1.6;margin:0 0 8px}
+ol{padding:0;margin:0;list-style:none;counter-reset:s;font-size:12.5px;line-height:1.6}
+li{counter-increment:s;padding:0 30px 10px 0;position:relative}
+li:before{content:counter(s);position:absolute;right:0;top:0;width:20px;height:20px;border-radius:6px;background:#111815;border:1px solid #1e2a24;display:grid;place-items:center;font-size:11px;color:#93a49a}
+pre{background:#0d1411;border:1px solid #1e2a24;border-radius:10px;padding:10px;font-size:10.5px;direction:ltr;text-align:left;overflow:auto;margin:0}
+footer{font-size:10.5px;color:#93a49a;border-top:1px solid #1e2a24;margin-top:14px;padding-top:9px}
+</style></head><body><div class="app">
+
+<div class="h"><div><h1>7agra</h1><p>إيمبوت · إيم دراغ · إيم فوف</p></div><div class="chip">الجزائر فقط</div></div>
+
+<div class="srv"><div><b>سيرفر الجزائر · مقفول</b><small>DZ · قفل إقليمي مفعّل</small></div><div class="ping" id="ping">42 ms</div></div>
+
+<div class="stage" id="stage"><canvas id="arena"></canvas>
+<div class="hud"><span id="live"><b>●</b> Headshot مقفول</span><span>قتل <b id="kills">0</b> · دقة <b id="acc">100%</b> · <b id="fps">60</b></span></div>
+</div>
+
+<div class="card">
+<div class="row"><div>Aimbot<small>سحب التصويب تلقائياً</small></div><input type="checkbox" id="tAim" checked></div>
+<div class="row"><div>Headshot فقط<small>القفل على الرأس</small></div><input type="checkbox" id="tHead" checked></div>
+<div class="row"><div>Aim Drag<small>سحب سريع للرأس</small></div><input type="checkbox" id="tDrag" checked></div>
+<div class="row"><div>Trigger<small>إطلاق عند القفل</small></div><input type="checkbox" id="tTrig" checked></div>
+<div class="row"><div>Aim Precision<small>تثبيت على نقطة واحدة</small></div><input type="checkbox" id="tPrec" checked></div>
+</div>
+
+<div class="card">
+<div class="sl"><div><span>Aim FOV</span><b><span id="vFov">110</span>px</b></div><input type="range" id="sFov" min="40" max="200" value="110"></div>
+<div class="sl"><div><span>قوة Aim Drag</span><b id="vDrag">6</b></div><input type="range" id="sDrag" min="1" max="10" value="6"></div>
+<div class="ps"><button data-f="140" data-d="8">Ranked</button><button data-f="110" data-d="9">Rush</button><button data-f="85" data-d="7">One Tap</button><button data-f="65" data-d="6">Sniper</button><button id="reset" style="grid-column:1/-1">تصفير الإحصائيات</button></div>
+</div>
+
+<h3>التشغيل على سيرفر الجزائر</h3>
+<p class="m">اللوحة مقفولة على إقليم DZ، تأكد أن حسابك داخل سيرفر الجزائر قبل التطبيق.</p>
+<ol>
+<li>افتح <b>Happ</b> واختر النافذة المضمّنة "Web".</li>
+<li>الصق رابط اللوحة وافتحها.</li>
+<li>تأكد من ظهور سيرفر الجزائر بحالة مقفول.</li>
+<li>اضبط Aim FOV وقوة Aim Drag على مقاس إيدك.</li>
+<li>انسخ ملف الإعدادات وطبّقه داخل اللعبة.</li>
+</ol>
+
+<div style="display:flex;justify-content:space-between;align-items:center;margin:16px 0 8px"><h3 style="margin:0">ملف الإعدادات</h3><button id="copy" class="s" style="padding:7px 14px">نسخ</button></div>
+<pre id="out"></pre>
+<footer>7agra · القيم تُحفظ على جهازك. الإقليم مثبّت على DZ بدون حساسيات.</footer>
+</div>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var st=$('stage'),cv=$('arena'),g=cv.getContext('2d');
+var S={aim:1,head:1,drag:1,trig:1,prec:1,fov:110,d:6};
+var W,H,D,k=0,sh=0,hi=0,lf=0,lt=0,en=[],tr=[];
+var c={x:0,y:0,tx:0,ty:0};
+try{var r=localStorage.getItem('7agra');if(r)Object.assign(S,JSON.parse(r))}catch(e){}
+function save(){try{localStorage.setItem('7agra',JSON.stringify(S))}catch(e){}}
+setInterval(function(){$('ping').textContent=Math.round(34+Math.random()*16)+' ms'},1600);
+function size(){var b=st.getBoundingClientRect();D=Math.min(devicePixelRatio||1,2);W=b.width;H=b.height;cv.width=W*D;cv.height=H*D;g.setTransform(D,0,0,D,0,0)}
+function spawn(){en.push({x:45+Math.random()*(W-90),y:80+Math.random()*(H*.5),vx:(Math.random()-.5)*80,vy:(Math.random()-.5)*30,p:Math.random()*6.28,dd:0})}
+function init(){en=[];tr=[];for(var i=0;i<4;i++)spawn();c.x=W/2;c.y=H*.45;c.tx=c.x;c.ty=c.y}
+function tgt(e){return{x:e.x,y:S.head?e.y-26:e.y}}
+function fire(x,y){var n=performance.now();if(n-lf<110)return;lf=n;sh++;var h=0;
+for(var i=0;i<en.length;i++){var e=en[i];if(e.dd)continue;var t=tgt(e);
+if(Math.hypot(t.x-x,t.y-y)<17||Math.hypot(e.x-x,e.y-y)<17){h=1;hi++;k++;e.dd=1;(function(en){setTimeout(function(){var j=en.indexOf(e);if(j>-1)en.splice(j,1);spawn()},400)})(en);break}}
+tr.push({x:x,y:y,t:1});$('kills').textContent=k;$('acc').textContent=(sh?Math.round(hi/sh*100):100)+'%'}
+function loop(ts){var dt=Math.min((ts-(lt||ts))/1000,.05);lt=ts;$('fps').textContent=Math.round(Math.min(1/Math.max(dt,.001),99));
+for(var i=0;i<en.length;i++){var e=en[i];if(e.dd)continue;e.p+=dt*3.2;e.x+=e.vx*dt;e.y+=Math.sin(e.p)*24*dt;
+if(e.x<35||e.x>W-35)e.vx*=-1;if(e.y<70||e.y>H*.66)e.vy*=-1;e.x=Math.max(35,Math.min(W-35,e.x));e.y=Math.max(70,Math.min(H*.66,e.y))}
+var lk=null,bd=1e9;
+if(S.aim)for(var i=0;i<en.length;i++){var e=en[i];if(e.dd)continue;var t=tgt(e),d=Math.hypot(t.x-c.x,t.y-c.y);if(d<S.fov&&d<bd){bd=d;lk={e:e,t:t}}}
+if(lk){var b=.055+S.d*0.07,kk=Math.min(S.prec?b*.85:b*1.35,.95);c.x+=(lk.t.x-c.x)*kk;c.y+=(lk.t.y-c.y)*kk;if(S.trig&&bd<14)fire(c.x,c.y)}
+else{c.x+=(c.tx-c.x)*.2;c.y+=(c.ty-c.y)*.2}
+draw(lk);tr=tr.filter(function(t){return (t.t-=dt*6)>0});requestAnimationFrame(loop)}
+function draw(lk){g.clearRect(0,0,W,H);g.fillStyle='#080b0a';g.fillRect(0,0,W,H);
+g.strokeStyle='rgba(255,255,255,.05)';for(var x=0;x<W;x+=42){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}
+for(var y=0;y<H;y+=42){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
+if(S.aim){g.beginPath();g.arc(c.x,c.y,S.fov,0,6.28);g.fillStyle='rgba(163,230,53,.05)';g.fill();g.setLineDash([5,6]);g.strokeStyle='rgba(163,230,53,.5)';g.stroke();g.setLineDash([])}
+var px=W/2,py=H-24;g.beginPath();g.moveTo(px,py-11);g.lineTo(px+9,py+8);g.lineTo(px-9,py+8);g.closePath();g.fillStyle='#a3e635';g.fill();
+for(var i=0;i<en.length;i++){var e=en[i],l=lk&&lk.e===e;if(e.dd)g.globalAlpha=.25;
+g.fillStyle=l?'#e8f5cf':'#cfd8d3';g.fillRect(e.x-11,e.y-16,22,34);
+g.beginPath();g.arc(e.x,e.y-26,8,0,6.28);g.fillStyle=l?'#fff':'#e5ece8';g.fill();
+g.beginPath();g.arc(e.x,e.y-26,S.head?2.6:1.8,0,6.28);g.fillStyle=S.head?'#ef4444':'#333';g.fill();g.globalAlpha=1;
+if(l){g.beginPath();g.arc(e.x,e.y-8,20,0,6.28);g.strokeStyle='rgba(163,230,53,.7)';g.stroke();
+g.beginPath();g.moveTo(px,py-11);g.lineTo(e.x,e.y-26);g.strokeStyle='rgba(163,230,53,.3)';g.stroke()}}
+tr.forEach(function(t){g.beginPath();g.moveTo(px,py-11);g.lineTo(t.x,t.y);g.strokeStyle='rgba(163,230,53,'+t.t*.8+')';g.stroke()});
+g.strokeStyle='#a3e635';g.beginPath();g.arc(c.x,c.y,9,0,6.28);g.stroke();
+g.beginPath();g.moveTo(c.x-16,c.y);g.lineTo(c.x-11,c.y);g.moveTo(c.x+11,c.y);g.lineTo(c.x+16,c.y);g.moveTo(c.x,c.y-16);g.lineTo(c.x,c.y-11);g.moveTo(c.x,c.y+11);g.lineTo(c.x,c.y+16);g.stroke()}
+st.addEventListener('pointermove',function(e){var b=st.getBoundingClientRect();c.tx=Math.max(0,Math.min(W,e.clientX-b.left));c.ty=Math.max(0,Math.min(H,e.clientY-b.top))});
+st.addEventListener('pointerdown',function(e){st.dispatchEvent(new Event('pointermove'));fire(c.x,c.y)});
+function bind(id,key){$(id).checked=S[key];$(id).onchange=function(){S[key]=this.checked?1:0;save();ui()}}
+bind('tAim','aim');bind('tHead','head');bind('tDrag','drag');bind('tTrig','trig');bind('tPrec','prec');
+$('sFov').value=S.fov;$('sDrag').value=S.d;
+$('sFov').oninput=function(){S.fov=+this.value;$('vFov').textContent=S.fov;save();out()};
+$('sDrag').oninput=function(){S.d=+this.value;$('vDrag').textContent=S.d;save();out()};
+document.querySelectorAll('.ps button[data-f]').forEach(function(b){b.onclick=function(){S.fov=+b.dataset.f;S.d=+b.dataset.d;$('sFov').value=S.fov;$('sDrag').value=S.d;$('vFov').textContent=S.fov;$('vDrag').textContent=S.d;save();out()}});
+$('reset').onclick=function(){k=0;sh=0;hi=0;$('kills').textContent=0;$('acc').textContent='100%'};
+$('copy').onclick=function(){var b=this;navigator.clipboard.writeText($('out').textContent).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ'},1400)})};
+function ui(){$('live').innerHTML=S.aim?'<b>●</b> '+(S.head?'Headshot مقفول':'Aimbot بدون هيدشوت'):'Aimbot متوقف';out()}
+function out(){$('out').textContent=JSON.stringify({panel:'7agra',game:'free_fire',server:'DZ',region_lock:true,aimbot:!!S.aim,headshot_only:!!S.head,aim_drag:!!S.drag,trigger:!!S.trig,aim_precision:!!S.prec,aim_fov_px:S.fov,drag_power:S.d,host:'happ-web'},null,2)}
+size();init();ui();requestAnimationFrame(loop);
+window.onresize=function(){size();init()};
+</script></body></html>
