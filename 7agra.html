@@ -1,0 +1,93 @@
+
+<div class="app">
+
+  <div class="top">
+    <div class="brand">
+      <div class="logo">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="6.5"></circle><path d="M12 2.5v3.5M12 18v3.5M2.5 12H6M18 12h3.5"></path></svg>
+      </div>
+      <div>
+        <h1>7agra</h1>
+        <p class="sub">إيمبوت · إيم دراغ · إيم فوف</p>
+      </div>
+    </div>
+    <div class="chip">الجزائر فقط</div>
+  </div>
+
+  <div class="server">
+    <div class="flag">
+      <svg viewBox="0 0 60 40"><rect width="30" height="40" fill="#006233"></rect><rect x="30" width="30" height="40" fill="#fff"></rect><path d="M33 10.5a9.5 9.5 0 1 0 0 19 7.6 7.6 0 1 1 0-19z" fill="#d21034"></path><path d="M37.6 16.2l.9 2.5h2.6l-2.1 1.6.8 2.5-2.2-1.5-2.2 1.5.8-2.5-2.1-1.6h2.6z" fill="#d21034"></path></svg>
+    </div>
+    <div class="txt">
+      <div class="name">سيرفر الجزائر <span style="font-size:10px;color:#22c55e">● مقفول</span></div>
+      <div class="meta">DZ · قفل إقليمي مفعّل</div>
+    </div>
+    <div class="ping" id="ping">42 ms</div>
+  </div>
+
+  <div class="locked">
+    <div class="on">الجزائر · نشط</div>
+    <div>مصر · مقفل</div>
+    <div>السعودية · مقفل</div>
+  </div>
+
+  <div class="stage" id="stage">
+    <canvas id="arena"></canvas>
+    <div class="hud">
+      <div class="pill live"><i class="dot" id="liveDot"></i><span id="liveTxt">Headshot مقفول</span></div>
+      <div style="display:flex;gap:6px">
+        <div class="pill">قتل <b id="kills">0</b></div>
+        <div class="pill">دقة <b id="acc">100%</b></div>
+        <div class="pill"><b id="fps">60</b></div>
+      </div>
+    </div>
+    <div class="hint">اسحب داخل الساحة</div>
+  </div>
+
+  <div class="card">
+    <div class="ctl"><div><span class="lbl">Aimbot</span><small>سحب التصويب تلقائياً</small></div><label class="sw"><input type="checkbox" id="tAim" checked=""><i></i></label></div>
+    <div class="ctl"><div><span class="lbl">Headshot فقط</span><small>القفل على الرأس</small></div><label class="sw"><input type="checkbox" id="tHead" checked=""><i></i></label></div>
+    <div class="ctl"><div><span class="lbl">Aim Drag</span><small>سحب سريع للرأس</small></div><label class="sw"><input type="checkbox" id="tDrag" checked=""><i></i></label></div>
+    <div class="ctl"><div><span class="lbl">Trigger</span><small>إطلاق عند القفل</small></div><label class="sw"><input type="checkbox" id="tTrig" checked=""><i></i></label></div>
+    <div class="ctl"><div><span class="lbl">Aim Precision</span><small>تثبيت على نقطة واحدة</small></div><label class="sw"><input type="checkbox" id="tPrec" checked=""><i></i></label></div>
+  </div>
+
+  <div class="card">
+    <div class="slider">
+      <div class="row"><span>Aim FOV</span><b><span id="vFov">110</span>px</b></div>
+      <input type="range" id="sFov" min="40" max="200" value="110">
+    </div>
+    <div class="slider">
+      <div class="row"><span>قوة Aim Drag</span><b id="vDrag">6</b></div>
+      <input type="range" id="sDrag" min="1" max="10" value="6">
+    </div>
+    <div class="presets">
+      <button class="p" data-fov="140" data-drag="8">Ranked</button>
+      <button class="p" data-fov="110" data-drag="9">Rush</button>
+      <button class="p" data-fov="85" data-drag="7">One Tap</button>
+      <button class="p" data-fov="65" data-drag="6">Sniper</button>
+      <button style="grid-column:1/-1">تصفير الإحصائيات</button>
+    </div>
+  </div>
+
+  <h3>التشغيل على سيرفر الجزائر</h3>
+  <p class="muted">اللوحة مقفولة على إقليم DZ، تأكد أن حسابك داخل سيرفر الجزائر قبل التطبيق.</p>
+  <ol class="steps">
+    <li>افتح <b>Happ</b> واختر النافذة المضمّنة "Web".</li>
+    <li>الصق رابط اللوحة وافتحها.</li>
+    <li>تأكد من ظهور <b>سيرفر الجزائر</b> بحالة مقفول.</li>
+    <li>اضبط <b>Aim FOV</b> وقوة <b>Aim Drag</b> على مقاس إيدك.</li>
+    <li>انسخ ملف الإعدادات وطبّقه داخل اللعبة.</li>
+  </ol>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;margin:16px 0 8px">
+    <h3 style="margin:0">ملف الإعدادات</h3>
+    <button id="copy" class="solid" style="padding:7px 14px;font-size:12px">نسخ</button>
+  </div>
+  <div class="code" id="out"></div>
+
+  <footer>7agra · القيم تُحفظ على جهازك. الإقليم مثبّت على DZ بدون حساسيات.</footer>
+</div>
+
+
+
